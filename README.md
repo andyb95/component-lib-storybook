@@ -17,16 +17,36 @@ Personal shared component library built on [shadcn/ui](https://ui.shadcn.com/) p
    ```
    The `prepublishOnly` script runs `npm run build` automatically before publishing, so `dist/` is always up to date.
 
-## Publishing updates
+## Release process
 
-Bump the version, then publish:
+1. Add your changes under a new version heading in `CHANGELOG.md`. Follow semver: while
+   the library is `0.x`, breaking changes bump the **minor** version and everything else
+   bumps the **patch** version.
+2. Check that everything passes: `npm run lint`, `npx vitest run --project storybook`
+   (story tests, including axe accessibility checks) and `npm run build`.
+3. Bump and publish:
+
+   ```bash
+   npm version minor   # or patch / major; commits and tags the bump
+   npm publish         # prepublishOnly runs the build
+   git push --follow-tags
+   ```
+
+## Testing changes in a consuming app before publishing
+
+Build the library and point the app at your local checkout:
 
 ```bash
-npm version patch   # or minor / major
-npm publish
+# in andy-b-storybook
+npm run build:watch          # rebuilds dist/ on every change
+
+# in the app (e.g. quoter)
+npm install ../andy-b-storybook --no-save
 ```
 
-That's it — no manual build step needed.
+`--no-save` leaves `package.json` and the lockfile on the published version. Restart the
+app's dev server after the first install. Run `npm install` in the app to go back to the
+published package.
 
 ---
 
@@ -91,7 +111,30 @@ export function MyPage() {
 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | `import { Tabs, ... } from 'andy-b-ui'` |
 | `Switch` | `import { Switch } from 'andy-b-ui'` |
 | `Checkbox` | `import { Checkbox } from 'andy-b-ui'` |
+| `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, ... | `import { Table, ... } from 'andy-b-ui'` |
+| `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`, ... | `import { DropdownMenu, ... } from 'andy-b-ui'` |
+| `Textarea` | `import { Textarea } from 'andy-b-ui'` |
+| `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, ... | `import { Select, ... } from 'andy-b-ui'` |
+| `Dialog`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogFooter`, ... | `import { Dialog, ... } from 'andy-b-ui'` |
+| `Sheet`, `SheetContent`, `SheetHeader`, `SheetBody`, `SheetFooter`, ... | `import { Sheet, ... } from 'andy-b-ui'` |
+| `Tooltip`, `TooltipTrigger`, `TooltipContent` | `import { Tooltip, ... } from 'andy-b-ui'` |
+| `Toaster`, `toast` | `import { Toaster, toast } from 'andy-b-ui'` |
+| `Alert`, `AlertTitle`, `AlertDescription` | `import { Alert, ... } from 'andy-b-ui'` |
+| `Spinner` | `import { Spinner } from 'andy-b-ui'` |
+| `FormField` | `import { FormField } from 'andy-b-ui'` |
 | `cn` (utility) | `import { cn } from 'andy-b-ui'` |
+
+### Brand color
+
+`--brand` / `--brand-foreground` default to the primary colors. Override them on any
+element to re-theme everything inside it that uses `bg-brand`, `text-brand` or
+`<Button variant="brand">`:
+
+```tsx
+<div style={{ '--brand': '#0f766e', '--brand-foreground': '#fff' } as React.CSSProperties}>
+  <Button variant="brand">Approve Quote</Button>
+</div>
+```
 
 ---
 
