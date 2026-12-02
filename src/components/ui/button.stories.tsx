@@ -1,3 +1,4 @@
+import type * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Mail, Loader2, ChevronRight } from 'lucide-react'
 import { Button } from './button'
@@ -10,11 +11,11 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],
+      options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link', 'brand'],
     },
     size: {
       control: 'select',
-      options: ['default', 'sm', 'lg', 'icon'],
+      options: ['default', 'sm', 'lg', 'icon', 'touch', 'icon-touch'],
     },
     disabled: { control: 'boolean' },
   },
@@ -56,7 +57,7 @@ export const Loading: Story = {
 }
 
 export const IconOnly: Story = {
-  args: { size: 'icon', variant: 'outline', children: <ChevronRight /> },
+  args: { size: 'icon', variant: 'outline', 'aria-label': 'Next', children: <ChevronRight /> },
 }
 
 export const AllVariants: Story = {
@@ -68,6 +69,35 @@ export const AllVariants: Story = {
       <Button variant="secondary">Secondary</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="link">Link</Button>
+    </div>
+  ),
+}
+
+export const Brand: Story = {
+  args: { variant: 'brand', children: 'Approve Quote' },
+}
+
+/** The brand token re-themes branded surfaces, e.g. a business's public quote page. */
+export const BrandOverride: Story = {
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {['#0f766e', '#b91c1c', '#1d4ed8'].map((brand) => (
+        <div key={brand} style={{ '--brand': brand, '--brand-foreground': '#ffffff' } as React.CSSProperties}>
+          <Button variant="brand">Approve Quote ({brand})</Button>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
+/** 44px touch targets for mobile-first screens. */
+export const Touch: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Button size="touch">Save Draft</Button>
+      <Button size="icon-touch" variant="outline" aria-label="Next">
+        <ChevronRight />
+      </Button>
     </div>
   ),
 }

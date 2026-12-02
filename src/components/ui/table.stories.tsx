@@ -83,7 +83,7 @@ export const WithRowActions: Story = {
             <TableHead>Status</TableHead>
             <TableHead>Method</TableHead>
             <TableHead className="text-right">Amount</TableHead>
-            <TableHead className="w-[40px]" />
+            <TableHead className="w-[40px]"><span className="sr-only">Actions</span></TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

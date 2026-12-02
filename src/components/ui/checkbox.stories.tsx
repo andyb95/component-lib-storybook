@@ -7,6 +7,7 @@ const meta = {
   component: Checkbox,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  args: { 'aria-label': 'Accept terms' },
   argTypes: {
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean' },

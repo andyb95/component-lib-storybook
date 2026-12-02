@@ -24,6 +24,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -36,6 +40,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* Minimum touch target (WCAG 2.5.5). Use as h-tap, min-h-tap, size-tap. */
+  --spacing-tap: 2.75rem;
 }
 
 :root {
@@ -50,10 +56,19 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* Darker than shadcn's 0.556 so muted text on --muted meets WCAG AA (4.5:1). */
+  --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.527 0.154 150.069);
+  --warning: oklch(0.5 0.15 48.998);
+  /*
+    Brand color. Defaults to the primary color; an app overrides it per business
+    (e.g. style={{ '--brand': '#0f766e' }}) to re-theme a branded surface.
+  */
+  --brand: var(--primary);
+  --brand-foreground: var(--primary-foreground);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -81,6 +96,8 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.723 0.192 149.579);
+  --warning: oklch(0.769 0.188 70.08);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
@@ -89,4 +106,47 @@
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
+}
+
+/*
+  Tailwind v4 defaults border color to currentColor, which makes every bordered component
+  render near-black. Default borders and outlines to the theme tokens instead.
+*/
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+}
+
+/* Animations used by Dialog, Sheet, Select and Tooltip (animate-[ab-*_...]). */
+@keyframes ab-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ab-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ab-zoom-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes ab-zoom-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+}
+@keyframes ab-slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes ab-slide-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes ab-slide-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes ab-slide-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes ab-slide-in-top { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes ab-slide-out-top { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes ab-slide-in-bottom { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes ab-slide-out-bottom { from { transform: translateY(0); } to { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='dialog-content'],
+  [data-slot='dialog-overlay'],
+  [data-slot='sheet-content'],
+  [data-slot='sheet-overlay'] {
+    animation-duration: 1ms !important;
+  }
 }

@@ -49,7 +49,7 @@ export default defineConfig({
       external: (id) =>
         ['react', 'react-dom', 'react/jsx-runtime'].includes(id) ||
         /^@radix-ui\//.test(id) ||
-        ['class-variance-authority', 'clsx', 'tailwind-merge', 'lucide-react'].includes(id),
+        ['class-variance-authority', 'clsx', 'tailwind-merge', 'lucide-react', 'sonner'].includes(id),
       output: {
         globals: {
           react: 'React',
