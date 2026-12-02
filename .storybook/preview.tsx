@@ -11,7 +11,7 @@ const preview: Preview = {
     },
     backgrounds: { disable: true },
     a11y: {
-      test: 'todo',
+      test: 'error',
     },
   },
   globalTypes: {

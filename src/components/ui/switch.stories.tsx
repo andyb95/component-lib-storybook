@@ -7,6 +7,7 @@ const meta = {
   component: Switch,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  args: { 'aria-label': 'Airplane mode' },
   argTypes: {
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean' },

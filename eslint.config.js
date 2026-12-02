@@ -19,4 +19,8 @@ export default defineConfig([globalIgnores(['dist']), {
   languageOptions: {
     globals: globals.browser,
   },
+}, {
+  // shadcn convention: component files also export their cva variants (buttonVariants, ...).
+  files: ['src/components/ui/**/*.tsx'],
+  rules: { 'react-refresh/only-export-components': 'off' },
 }, ...storybook.configs["flat/recommended"]])
