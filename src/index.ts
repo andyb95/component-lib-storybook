@@ -58,4 +58,62 @@ export {
   DropdownMenuShortcut,
 } from './components/ui/dropdown-menu'
 
+export { Textarea } from './components/ui/textarea'
+export type { TextareaProps } from './components/ui/textarea'
+
+export {
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+} from './components/ui/select'
+
+export {
+  Dialog,
+  DialogTrigger,
+  DialogPortal,
+  DialogOverlay,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+} from './components/ui/dialog'
+export type { DialogContentProps } from './components/ui/dialog'
+
+export {
+  Sheet,
+  SheetTrigger,
+  SheetClose,
+  SheetPortal,
+  SheetOverlay,
+  SheetContent,
+  SheetHeader,
+  SheetBody,
+  SheetFooter,
+  SheetTitle,
+  SheetDescription,
+  sheetVariants,
+} from './components/ui/sheet'
+export type { SheetContentProps } from './components/ui/sheet'
+
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './components/ui/tooltip'
+
+export { Toaster, toast } from './components/ui/toast'
+export type { ToasterProps } from './components/ui/toast'
+
+export { Alert, AlertTitle, AlertDescription, alertVariants } from './components/ui/alert'
+export type { AlertProps } from './components/ui/alert'
+
+export { Spinner, spinnerVariants } from './components/ui/spinner'
+export type { SpinnerProps } from './components/ui/spinner'
+
+export { FormField } from './components/ui/form-field'
+export type { FormFieldProps } from './components/ui/form-field'
+
 export { cn } from './lib/utils'
